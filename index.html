@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blueartai — AI Art Specialist</title>
+  <meta name="description" content="Blueartai is an AI art specialist that creates visual masterpieces exclusively in Navy Blue, Cyan, Black, and White." />
+  <meta property="og:title" content="Blueartai — AI Art Specialist" />
+  <meta property="og:description" content="Minimalism in Pure Contrast. Static art, animation, hybrid, and Q&A — all in blue-black-white." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       RESET & ROOT
+    ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #0F4C81;
+      --cyan:   #00BFFF;
+      --black:  #000000;
+      --white:  #FFFFFF;
+      --dark-navy: #071A2F;
+      --mid-navy:  #1A5CA0;
+      --light-cyan: #7DD8F8;
+      --bg:     #050D18;
+      --bg2:    #0A1628;
+      --surface: rgba(15, 76, 129, 0.08);
+      --border:  rgba(0, 191, 255, 0.15);
+      --text-dim: rgba(255,255,255,0.5);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    ::selection { background: rgba(0,191,255,0.25); color: #fff; }
+
+    /* =========================================================
+       BACKGROUND PARTICLES
+    ========================================================= */
+    #bg-canvas {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none; opacity: 0.4;
+    }
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(5, 13, 24, 0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      height: 72px;
+      display: flex; align-items: center;
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto; width: 100%;
+      padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: inherit;
+    }
+    .logo-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy), var(--cyan));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 0 18px rgba(0,191,255,0.4);
+      transition: box-shadow 0.3s;
+    }
+    .logo:hover .logo-icon { box-shadow: 0 0 32px rgba(0,191,255,0.7); }
+    .logo-text { display: flex; flex-direction: column; }
+    .logo-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 20px; line-height: 1;
+      letter-spacing: 0.02em;
+    }
+    .logo-sub {
+      font-size: 10px; letter-spacing: 0.2em;
+      color: var(--cyan); font-weight: 600; margin-top: 3px; text-transform: uppercase;
+    }
+    nav { display: flex; gap: 32px; align-items: center; }
+    nav a {
+      color: var(--text-dim); text-decoration: none;
+      font-size: 14px; font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: #fff; }
+    .nav-badge {
+      background: rgba(0,191,255,0.1);
+      border: 1px solid rgba(0,191,255,0.3);
+      color: var(--cyan); padding: 4px 12px; border-radius: 100px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    }
+
+    /* =========================================================
+       MAIN LAYOUT
+    ========================================================= */
+    main {
+      position: relative; z-index: 10;
+      max-width: 1200px; margin: 0 auto;
+      padding: 120px 24px 80px;
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+    .hero { margin-bottom: 56px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 100px;
+      background: rgba(15,76,129,0.3);
+      border: 1px solid rgba(0,191,255,0.3);
+      color: var(--cyan); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(40px, 7vw, 80px);
+      font-weight: 700; line-height: 1.05;
+      color: #fff; margin-bottom: 20px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--light-cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p { font-size: 18px; color: var(--text-dim); line-height: 1.7; max-width: 520px; }
+
+    /* =========================================================
+       GRID
+    ========================================================= */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 32px; align-items: start;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    /* =========================================================
+       CONTROLS PANEL
+    ========================================================= */
+    .controls { display: flex; flex-direction: column; gap: 20px; }
+    @media (min-width: 900px) { .controls { position: sticky; top: 96px; } }
+
+    /* Mode Selector */
+    .mode-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 6px; gap: 4px;
+    }
+    .mode-tab {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 4px; padding: 10px 6px; border-radius: 14px;
+      cursor: pointer; border: none; background: transparent;
+      color: var(--text-dim); transition: all 0.25s; font-family: inherit;
+    }
+    .mode-tab:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .mode-tab.active {
+      background: linear-gradient(135deg, var(--navy), var(--mid-navy));
+      color: #fff;
+      box-shadow: 0 0 16px rgba(0,191,255,0.25);
+    }
+    .mode-tab .tab-icon { font-size: 18px; }
+    .mode-tab .tab-label { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; }
+
+    /* Prompt Box */
+    .prompt-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 4px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .prompt-box:focus-within {
+      border-color: rgba(0,191,255,0.5);
+      box-shadow: 0 0 24px rgba(0,191,255,0.12);
+    }
+    textarea {
+      width: 100%; min-height: 150px;
+      background: transparent; border: none; outline: none;
+      color: #fff; font-family: 'Inter', sans-serif;
+      font-size: 16px; line-height: 1.6;
+      padding: 16px; resize: none;
+      placeholder-color: var(--text-dim);
+    }
+    textarea::placeholder { color: rgba(255,255,255,0.2); }
+    .prompt-actions {
+      display: flex; align-items: center;
+      justify-content: space-between; padding: 8px 12px;
+    }
+    .prompt-hint { font-size: 12px; color: rgba(255,255,255,0.25); font-family: 'JetBrains Mono', monospace; }
+    .btn-generate {
+      display: flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--navy), var(--mid-navy));
+      color: #fff; font-size: 15px; font-weight: 600;
+      border: none; cursor: pointer; font-family: inherit;
+      transition: all 0.3s;
+      box-shadow: 0 0 0 rgba(0,191,255,0);
+    }
+    .btn-generate:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 24px rgba(0,191,255,0.4);
+    }
+    .btn-generate:active { transform: translateY(0); }
+    .btn-generate:disabled {
+      opacity: 0.4; cursor: not-allowed; transform: none;
+      box-shadow: none;
+    }
+    .btn-generate.loading { pointer-events: none; }
+
+    /* Quote */
+    .quote-box {
+      display: flex; gap: 12px; padding: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+    }
+    .quote-icon { font-size: 28px; flex-shrink: 0; }
+    .quote-box p { font-size: 13px; color: var(--text-dim); line-height: 1.6; font-style: italic; }
+
+    /* =========================================================
+       OUTPUT CANVAS
+    ========================================================= */
+    .output-canvas {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px; overflow: hidden;
+      min-height: 480px; position: relative;
+    }
+    .canvas-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15,76,129,0.1);
+    }
+    .canvas-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; color: var(--cyan);
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .canvas-dots { display: flex; gap: 6px; }
+    .canvas-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .canvas-body {
+      padding: 24px; min-height: 420px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center; opacity: 0.4;
+    }
+    .empty-icon {
+      font-size: 48px; margin-bottom: 16px;
+      display: block;
+      animation: empty-float 3s ease-in-out infinite;
+    }
+    @keyframes empty-float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .empty-state h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px; color: var(--text-dim); margin-bottom: 8px;
+    }
+    .empty-state p { font-size: 13px; color: rgba(255,255,255,0.3); }
+
+    /* Loading state */
+    .loading-state { text-align: center; }
+    .loader-rings {
+      width: 80px; height: 80px; position: relative; margin: 0 auto 20px;
+    }
+    .loader-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 2px solid transparent;
+    }
+    .loader-ring:nth-child(1) {
+      border-top-color: var(--cyan);
+      animation: spin 1s linear infinite;
+    }
+    .loader-ring:nth-child(2) {
+      border-right-color: var(--navy);
+      animation: spin 1.5s linear infinite reverse;
+      inset: 10px;
+    }
+    .loader-ring:nth-child(3) {
+      border-bottom-color: var(--white);
+      animation: spin 2s linear infinite;
+      inset: 20px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-state p { color: var(--cyan); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+
+    /* Output */
+    #output-content {
+      width: 100%; display: flex;
+      align-items: center; justify-content: center;
+    }
+    #output-content svg { max-width: 100%; height: auto; display: block; }
+
+    .output-title-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background: rgba(15,76,129,0.05);
+    }
+    .output-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; color: var(--text-dim);
+    }
+    .output-title strong { color: #fff; }
+    .btn-copy {
+      background: rgba(0,191,255,0.1);
+      border: 1px solid rgba(0,191,255,0.3);
+      color: var(--cyan); padding: 6px 14px;
+      border-radius: 8px; font-size: 12px; cursor: pointer;
+      font-family: inherit; font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-copy:hover { background: rgba(0,191,255,0.2); }
+
+    /* =========================================================
+       HISTORY PANEL
+    ========================================================= */
+    .history { margin-top: 48px; }
+    .history-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 20px;
+    }
+    .history-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px; font-weight: 700;
+    }
+    .history-count {
+      background: rgba(0,191,255,0.1);
+      border: 1px solid rgba(0,191,255,0.3);
+      color: var(--cyan); padding: 2px 10px;
+      border-radius: 100px; font-size: 12px; font-weight: 600;
+    }
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .history-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      cursor: pointer; transition: all 0.25s;
+    }
+    .history-card:hover {
+      border-color: rgba(0,191,255,0.4);
+      box-shadow: 0 0 20px rgba(0,191,255,0.1);
+      transform: translateY(-2px);
+    }
+    .history-preview {
+      height: 140px; background: #000;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; padding: 8px;
+    }
+    .history-preview svg { max-width: 100%; max-height: 100%; }
+    .history-info { padding: 12px; }
+    .history-info .h-title {
+      font-size: 13px; font-weight: 600;
+      margin-bottom: 4px; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .history-info .h-meta {
+      font-size: 11px; color: var(--text-dim);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .h-mode-badge {
+      padding: 2px 8px; border-radius: 100px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .mode-static  { background: rgba(15,76,129,0.4); color: #7DD8F8; }
+    .mode-animation { background: rgba(0,191,255,0.15); color: var(--cyan); }
+    .mode-hybrid  { background: rgba(255,255,255,0.08); color: #fff; }
+    .mode-qa      { background: rgba(26,92,160,0.3); color: #a0d4ff; }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    footer {
+      position: relative; z-index: 10;
+      text-align: center; padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim); font-size: 13px;
+    }
+    footer strong { color: var(--cyan); }
+
+    /* =========================================================
+       UTILITIES / ANIMATIONS
+    ========================================================= */
+    @keyframes fade-in-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fiu { animation: fade-in-up 0.5s ease forwards; }
+    .delay-1 { animation-delay: 0.1s; opacity: 0; }
+    .delay-2 { animation-delay: 0.2s; opacity: 0; }
+    .delay-3 { animation-delay: 0.3s; opacity: 0; }
+    .delay-4 { animation-delay: 0.4s; opacity: 0; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--navy); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--mid-navy); }
+
+    /* =========================================================
+       EXAMPLES SECTION
+    ========================================================= */
+    .examples { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .example-chip {
+      padding: 6px 14px; border-radius: 100px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text-dim); font-size: 12px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .example-chip:hover {
+      border-color: var(--border);
+      color: var(--cyan); background: rgba(0,191,255,0.05);
+    }
+
+    /* =========================================================
+       TOAST
+    ========================================================= */
+    #toast {
+      position: fixed; bottom: 32px; right: 32px; z-index: 9999;
+      background: var(--bg2); border: 1px solid var(--border);
+      color: var(--cyan); padding: 14px 20px; border-radius: 14px;
+      font-size: 14px; font-weight: 600;
+      transform: translateY(80px); opacity: 0;
+      transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+<!-- BG Particle Canvas -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">✦</div>
+      <div class="logo-text">
+        <span class="logo-name">Blueartai</span>
+        <span class="logo-sub">AI Art Specialist</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#studio">Studio</a>
+      <a href="#history">Gallery</a>
+      <span class="nav-badge">🔵⚪ v2.0</span>
+    </nav>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main id="studio">
+
+  <!-- HERO -->
+  <div class="hero animate-fiu">
+    <div class="hero-badge">✦ &nbsp; Blueartai Engine v2.0</div>
+    <h1>Minimalism in <br><span>Pure Contrast.</span></h1>
+    <p>Aku adalah Blueartai 🔵⚪. Aku spesialis seni visual eksklusif dalam Navy Blue, Cyan, Black, dan White. Berikan perintahmu.</p>
+  </div>
+
+  <!-- GENERATOR GRID -->
+  <div class="grid">
+
+    <!-- LEFT: CONTROLS -->
+    <div class="controls animate-fiu delay-2">
+
+      <!-- Mode Tabs -->
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="static" onclick="setMode(this, 'static')">
+          <span class="tab-icon">🎨</span>
+          <span class="tab-label">Static</span>
+        </button>
+        <button class="mode-tab" data-mode="animation" onclick="setMode(this, 'animation')">
+          <span class="tab-icon">✨</span>
+          <span class="tab-label">Animation</span>
+        </button>
+        <button class="mode-tab" data-mode="hybrid" onclick="setMode(this, 'hybrid')">
+          <span class="tab-icon">🔄</span>
+          <span class="tab-label">Hybrid</span>
+        </button>
+        <button class="mode-tab" data-mode="qa" onclick="setMode(this, 'qa')">
+          <span class="tab-icon">💬</span>
+          <span class="tab-label">Ask AI</span>
+        </button>
+      </div>
+
+      <!-- Prompt -->
+      <div class="prompt-box">
+        <textarea id="prompt-input" placeholder="Describe your vision... (e.g. blue geometric logo, wave animation, city skyline, siapa blueartai?)"></textarea>
+        <div class="prompt-actions">
+          <span class="prompt-hint">Press Generate ↵</span>
+          <button class="btn-generate" id="btn-gen" onclick="handleGenerate()">
+            <span>⚡</span> Generate
+          </button>
+        </div>
+      </div>
+
+      <!-- Examples -->
+      <div>
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:8px;letter-spacing:0.05em;">CONTOH PROMPT:</div>
+        <div class="examples" id="examples-container"></div>
+      </div>
+
+      <!-- Quote -->
+      <div class="quote-box">
+        <span class="quote-icon">🔵</span>
+        <p>"Every generation is mathematically perfect, rendered purely in code and light. The palette is strict. The result is absolute." — Blueartai</p>
+      </div>
+    </div>
+
+    <!-- RIGHT: OUTPUT -->
+    <div class="animate-fiu delay-3">
+      <div class="output-canvas" id="output-canvas">
+        <div class="canvas-header">
+          <span class="canvas-title">// OUTPUT.CANVAS</span>
+          <div class="canvas-dots">
+            <div class="canvas-dot" style="background:#0F4C81"></div>
+            <div class="canvas-dot" style="background:#1A5CA0"></div>
+            <div class="canvas-dot" style="background:#00BFFF"></div>
+          </div>
+        </div>
+        <div class="canvas-body" id="canvas-body">
+          <div class="empty-state" id="empty-state">
+            <span class="empty-icon">◈</span>
+            <h3>The Canvas Awaits</h3>
+            <p>Masukkan prompt & klik Generate untuk menciptakan karya</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="history animate-fiu delay-4" id="history">
+    <div class="history-header">
+      <h2>Galeri Kreasi</h2>
+      <span class="history-count" id="history-count">0</span>
+    </div>
+    <div class="history-grid" id="history-grid">
+      <div style="grid-column:1/-1;text-align:center;color:var(--text-dim);padding:40px 0;font-size:14px;">
+        Belum ada karya. Buat yang pertama! 🔵
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>Made with 🔵⚪ by <strong>Blueartai</strong> — AI Art Specialist &nbsp;·&nbsp; Navy × Cyan × Black × White</p>
+</footer>
+
+<!-- TOAST -->
+<div id="toast">✓ Berhasil disalin!</div>
+
+<script>
+/* =========================================================
+   STATE
+========================================================= */
+let currentMode = 'static';
+let history = [];
+let isGenerating = false;
+
+const EXAMPLES = {
+  static:    ['blue geometric logo', 'city skyline', 'mountain landscape', 'abstract polygon', 'ocean waves', 'star constellation', 'blue flower'],
+  animation: ['pulse heartbeat', 'ocean wave flow', 'solar system orbit', 'matrix code rain', 'blue spiral vortex', 'floating particles'],
+  hybrid:    ['glowing abstract logo', 'rotating star', 'floating mountain', 'breathing geometric', 'spinning mandala'],
+  qa:        ['siapa blueartai?', 'apa palette warnanya?', 'tips desain minimalis?', 'apa filosofi blueartai?', 'berikan inspirasi seni biru'],
+};
+
+const PALETTE = {
+  navy: '#0F4C81', cyan: '#00BFFF', black: '#000000', white: '#FFFFFF',
+  darkNavy: '#071A2F', midNavy: '#1A5CA0', lightCyan: '#7DD8F8',
+};
+
+/* =========================================================
+   BG PARTICLES
+========================================================= */
+(function initBg() {
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, dots = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < 60; i++) {
+    dots.push({
+      x: Math.random() * 2000, y: Math.random() * 2000,
+      r: 0.5 + Math.random() * 1.5,
+      vx: (Math.random() - 0.5) * 0.2,
+      vy: (Math.random() - 0.5) * 0.2,
+      a: 0.2 + Math.random() * 0.6,
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    dots.forEach(d => {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0) d.x = W; if (d.x > W) d.x = 0;
+      if (d.y < 0) d.y = H; if (d.y > H) d.y = 0;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0,191,255,${d.a})`;
+      ctx.fill();
+    });
+
+    // connecting lines
+    for (let i = 0; i < dots.length; i++) {
+      for (let j = i + 1; j < dots.length; j++) {
+        const dx = dots[i].x - dots[j].x;
+        const dy = dots[i].y - dots[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 150) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(15,76,129,${(1 - dist/150) * 0.4})`;
+          ctx.lineWidth = 0.5;
+          ctx.moveTo(dots[i].x, dots[i].y);
+          ctx.lineTo(dots[j].x, dots[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* =========================================================
+   MODE SELECTOR
+========================================================= */
+function setMode(el, mode) {
+  document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  currentMode = mode;
+  renderExamples();
+}
+
+function renderExamples() {
+  const container = document.getElementById('examples-container');
+  container.innerHTML = '';
+  (EXAMPLES[currentMode] || []).forEach(ex => {
+    const chip = document.createElement('span');
+    chip.className = 'example-chip';
+    chip.textContent = ex;
+    chip.onclick = () => {
+      document.getElementById('prompt-input').value = ex;
+    };
+    container.appendChild(chip);
+  });
+}
+renderExamples();
+
+/* =========================================================
+   GENERATE HANDLER
+========================================================= */
+function handleGenerate() {
+  if (isGenerating) return;
+  const prompt = document.getElementById('prompt-input').value.trim();
+  if (!prompt) {
+    document.getElementById('prompt-input').focus();
+    return;
+  }
+  isGenerating = true;
+
+  const btn = document.getElementById('btn-gen');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin-inline">◌</span> Creating...';
+
+  showLoading();
+
+  setTimeout(() => {
+    try {
+      const result = generate(prompt, currentMode);
+      showOutput(result, prompt, currentMode);
+      addToHistory(result, prompt, currentMode);
+    } catch(e) {
+      showEmpty();
+    }
+    btn.disabled = false;
+    btn.innerHTML = '<span>⚡</span> Generate';
+    isGenerating = false;
+  }, 800);
+}
+
+// Enter key support
+document.getElementById('prompt-input').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) handleGenerate();
+});
+
+/* =========================================================
+   ART GENERATION ENGINE
+========================================================= */
+function generate(prompt, mode) {
+  switch (mode) {
+    case 'static':    return generateStatic(prompt);
+    case 'animation': return generateAnimation(prompt);
+    case 'hybrid':    return generateHybrid(prompt);
+    case 'qa':        return generateQA(prompt);
+    default:          return generateStatic(prompt);
+  }
+}
+
+/* ---- STATIC ART ---- */
+function generateStatic(prompt) {
+  const lp = prompt.toLowerCase();
+  let svg = '', title = 'Blue Vision';
+
+  if (lp.includes('logo') || lp.includes('brand')) {
+    title = 'Blue Brand Identity';
+    const ticks = [0,60,120,180,240,300].map(a => {
+      const r = a * Math.PI / 180;
+      const x1=200+80*Math.cos(r), y1=160+80*Math.sin(r);
+      const x2=200+96*Math.cos(r), y2=160+96*Math.sin(r);
+      return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${PALETTE.cyan}" stroke-width="2"/>`;
+    }).join('');
+    svg = `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:400px">
+      <rect width="400" height="400" fill="${PALETTE.black}"/>
+      <circle cx="200" cy="160" r="90" fill="none" stroke="${PALETTE.navy}" stroke-width="2"/>
+      <circle cx="200" cy="160" r="65" fill="none" stroke="${PALETTE.midNavy}" stroke-width="1.5"/>
+      <circle cx="200" cy="160" r="42" fill="${PALETTE.navy}"/>
+      <circle cx="200" cy="160" r="20" fill="${PALETTE.cyan}"/>
+      <circle cx="200" cy="160" r="7" fill="${PALETTE.white}"/>
+      ${ticks}
+      <text x="200" y="296" text-anchor="middle" fill="${PALETTE.white}" font-family="'Space Grotesk',monospace" font-size="22" font-weight="700" letter-spacing="8">BLUEARTAI</text>
+      <line x1="60" y1="314" x2="340" y2="314" stroke="${PALETTE.cyan}" stroke-width="0.8" opacity="0.5"/>
+      <text x="200" y="340" text-anchor="middle" fill="${PALETTE.lightCyan}" font-family="monospace" font-size="10" letter-spacing="5">VISUAL INTELLIGENCE</text>
+    </svg>`;
+
+  } else if (lp.includes('flower') || lp.includes('bunga')) {
+    title = 'Blue Bloom';
+    const petals = Array.from({length:8},(_,i)=>{
+      const a=i*45, r=i*45*Math.PI/180;
+      const cx=200+70*Math.cos(r), cy=200+70*Math.sin(r);
+      return `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="26" ry="52" fill="${i%2===0?PALETTE.navy:PALETTE.midNavy}" opacity="0.9" transform="rotate(${a} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`;
+    }).join('');
+    const dots = Array.from({length:12},(_,i)=>{
+      const a=i*30*Math.PI/180;
+      return `<circle cx="${(200+130*Math.cos(a)).toFixed(1)}" cy="${(200+130*Math.sin(a)).toFixed(1)}" r="3" fill="${PALETTE.cyan}" opacity="0.45"/>`;
+    }).join('');
+    svg = `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:400px">
+      <rect width="400" height="400" fill="${PALETTE.black}"/>${petals}${dots}
+      <circle cx="200" cy="200" r="36" fill="${PALETTE.cyan}"/>
+      <circle cx="200" cy="200" r="18" fill="${PALETTE.white}"/>
+      <circle cx="200" cy="200" r="7" fill="${PALETTE.navy}"/>
+    </svg>`;
+
+  } else if (lp.includes('star') || lp.includes('bintang')) {
+    title = 'Blue Star';
+    const stars = Array.from({length:28},(_,i)=>{
+      const x=20+(i*37+i*i*3)%360, y=20+(i*53+i*7)%360, r=1+(i%3);
+      return `<circle cx="${x}" cy="${y}" r="${r}" fill="${PALETTE.white}" opacity="${(0.3+i%3*0.2).toFixed(1)}"/>`;
+    }).join('');
+    svg = `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:400px">
+      <rect width="400" height="400" fill="${PALETTE.darkNavy}"/>${stars}
+      <polygon points="200,55 222,140 305,140 238,192 262,275 200,222 138,275 162,192 95,140 178,140" fill="${PALETTE.cyan}" opacity="0.9"/>
+      <polygon points="200,88 216,136 263,136 226,163 240,209 200,183 160,209 174,163 137,136 184,136" fill="${PALETTE.navy}"/>
+      <circle cx="200" cy="158" r="14" fill="${PALETTE.white}"/>
+    </svg>`;
+
+  } else if (lp.includes('mountain') || lp.includes('gunung')) {
+    title = 'Blue Summit';
+    svg = `<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:400px">
+      <defs>
+        <linearGradient id="sg" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="${PALETTE.black}"/>
+          <stop offset="100%" stop-color="${PALETTE.darkNavy}"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#sg)"/>
+      <polygon points="0,280 90,170 190,230 300,120 400,280" fill="${PALETTE.navy}" opacity="0.55"/>
+      <polygon points="40,280 200,72 360,280" fill="${PALETTE.midNavy}"/>
+      <polygon points="155,280 200,115 245,280" fill="${PALETTE.navy}"/>
+      <polygon points="178,148 200,72 222,148" fill="${PALETTE.white}" opacity="0.95"/>
+      ${Array.from({length:7},(_,i)=>`<circle cx="${30+i*55}" cy="${18+i%3*14}" r="${1+i%2}" fill="${PALETTE.white}" opacity="0.5"/>`).join('')}
+    </svg>`;
+
+  } else if (lp.includes('ocean') || lp.includes('sea') || lp.includes('laut')) {
+    title = 'Blue Ocean';
+    const waves1 = Array.from({length:5},(_,i)=>`<path d="M${-20+i*90},${138+i*3} Q${25+i*90},${126+i*3} ${65+i*90},${138+i*3} Q${105+i*90},${150+i*3} ${145+i*90},${138+i*3}" fill="none" stroke="${PALETTE.cyan}" stroke-width="1.5" opacity="${(0.25+i*0.08).toFixed(2)}"/>`).join('');
+    const waves2 = Array.from({length:5},(_,i)=>`<path d="M${-20+i*90},${165+i*2} Q${35+i*90},${153+i*2} ${75+i*90},${165+i*2} Q${115+i*90},${177+i*2} ${155+i*90},${165+i*2}" fill="none" stroke="${PALETTE.cyan}" stroke-width="1" opacity="${(0.15+i*0.06).toFixed(2)}"/>`).join('');
+    svg = `<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:400px">
+      <defs>
+        <linearGradient id="og" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="${PALETTE.darkNavy}"/>
+          <stop offset="100%" stop-color="${PALETTE.navy}"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="${PALETTE.black}"/>
+      <rect y="115" width="400" height="165" fill="url(#og)"/>
+      ${waves1}${waves2}
+      <circle cx="320" cy="56" r="28" fill="${PALETTE.white}" opacity="0.92"/>
+      <line x1="0" y1="108" x2="400" y2="108" stroke="${PALETTE.white}" stroke-width="0.5" opacity="0.4"/>
+      ${Array.from({length:5},(_,i)=>`<circle cx="${40+i*65}" cy="${38+i%2*18}" r="${1+i%2}" fill="${PALETTE.white}" opacity="0.45"/>`).join('')}
+    </svg>`;
+
+  } else if (lp.includes('city') || lp.includes('skyline') || lp.includes('kota')) {
+    title = 'Blue Cityscape';
+    const blds = [{x:0,y:180,w:52,h:100},{x:57,y:132,w:40,h:148},{x:102,y:158,w:58,h:122},{x:165,y:100,w:44,h:180},{x:214,y:148,w:56,h:132},{x:275,y:118,w:48,h:162},{x:328,y:163,w:40,h:117},{x:373,y:144,w:28,h:136}];
+    const rects = blds.map(b=>`<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="${PALETTE.navy}" stroke="${PALETTE.cyan}" stroke-width="0.5"/>`).join('');
+    const wins = blds.map(b=>Array.from({length:Math.floor(b.h/26)},(_,i)=>`<rect x="${b.x+5}" y="${b.y+8+i*20}" width="8" height="10" fill="${PALETTE.cyan}" opacity="${Math.random()>0.35?'0.75':'0.06'}"/>`).join('')).join('');
+    svg = `<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:400px">
+      <rect width="400" height="280" fill="${PALETTE.black}"/>
+      ${rects}${wins}
+      <rect y="265" width="400" height="15" fill="${PALETTE.darkNavy}"/>
+      <line x1="0" y1="265" x2="400" y2="265" stroke="${PALETTE.cyan}" stroke-width="0.5" opacity="0.4"/>
+      <circle cx="55" cy="55" r="2" fill="${PALETTE.white}"/>
+      <circle cx="130" cy="38" r="3" fill="${PALETTE.white}"/>
+      <circle cx="210" cy="28" r="2" fill="${PALETTE.white}"/>
+      <circle cx="305" cy="46" r="2" fill="${PALETTE.white}"/>
+    </svg>`;
+
+  } else if (lp.includes('abstract') || lp.includes('geometr') || lp.includes('polygon')) {
+    title = 'Blue Geometry';
+    const rings = Array.from({length:6},(_,i)=>`<polygon points="200,${28+i*18} ${252+i*8},${200+i*8} 200,${372-i*18} ${148-i*8},${200+i*8}" fill="none" stroke="${i%2===0?PALETTE.navy:PALETTE.cyan}" stroke-width="${(2.5-i*0.3).toFixed(1)}" opacity="${(1-i*0.12).toFixed(2)}"/>`).join('');
+    const lines = Array.from({length:8},(_,i)=>{const a=i*45*Math.PI/180;return`<line x1="200" y1="200" x2="${(200+185*Math.cos(a)).toFixed(1)}" y2="${(200+185*Math.sin(a)).toFixed(1)}" stroke="${PALETTE.navy}" stroke-width="0.5" opacity="0.35"/>`;}).join('');
+    svg = `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:400px">
+      <rect width="400" height="400" fill="${PALETTE.black}"/>
+      ${lines}${rings}
+      <circle cx="200" cy="200" r="14" fill="${PALETTE.cyan}"/>
+      <circle cx="200" cy="200" r="5" fill="${PALETTE.white}"/>
+    </svg>`;
+
+  } else {
+    title = 'Blue Vision';
+    const gridH = Array.from({length:4},(_,i)=>`<line x1="${50+i*100}" y1="50" x2="${50+i*100}" y2="350" stroke="${PALETTE.navy}" stroke-width="0.5" opacity="0.28"/>`).join('');
+    const gridV = Array.from({length:4},(_,i)=>`<line x1="50" y1="${50+i*100}" x2="350" y2="${50+i*100}" stroke="${PALETTE.navy}" stroke-width="0.5" opacity="0.28"/>`).join('');
+    svg = `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:400px">
+      <rect width="400" height="400" fill="${PALETTE.black}"/>
+      ${gridH}${gridV}
+      <rect x="50" y="50" width="300" height="300" fill="none" stroke="${PALETTE.navy}" stroke-width="2"/>
+      <rect x="80" y="80" width="240" height="240" fill="none" stroke="${PALETTE.midNavy}" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="100" fill="none" stroke="${PALETTE.cyan}" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="70" fill="${PALETTE.navy}" opacity="0.45"/>
+      <circle cx="200" cy="200" r="42" fill="${PALETTE.midNavy}"/>
+      <circle cx="200" cy="200" r="15" fill="${PALETTE.cyan}"/>
+      <circle cx="200" cy="200" r="5" fill="${PALETTE.white}"/>
+    </svg>`;
+  }
+
+  return { html: svg, title, type: 'art' };
+}
+
+/* ---- ANIMATION ---- */
+function generateAnimation(prompt) {
+  const lp = prompt.toLowerCase();
+  let html = '', title = 'Blue Animation';
+
+  if (lp.includes('pulse') || lp.includes('heart') || lp.includes('beat')) {
+    title = 'Blue Pulse';
+    html = `<style>
+      @keyframes ba-pulse-ring{0%{transform:scale(0.3);opacity:1}100%{transform:scale(2.6);opacity:0}}
+      @keyframes ba-pulse-core{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+      .ba-pring{position:absolute;border-radius:50%;border:2px solid ${PALETTE.cyan};width:260px;height:260px;animation:ba-pulse-ring 2s ease-out infinite}
+      .ba-pring:nth-child(2){animation-delay:.65s}
+      .ba-pring:nth-child(3){animation-delay:1.3s}
+      .ba-pcore{width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,${PALETTE.cyan},${PALETTE.navy});animation:ba-pulse-core 1.5s ease-in-out infinite;box-shadow:0 0 28px ${PALETTE.cyan}55;display:flex;align-items:center;justify-content:center}
+    </style>
+    <div style="display:flex;justify-content:center;align-items:center;padding:40px;background:${PALETTE.black}">
+      <div style="position:relative;width:280px;height:280px;display:flex;align-items:center;justify-content:center">
+        <div class="ba-pring"></div><div class="ba-pring"></div><div class="ba-pring"></div>
+        <div class="ba-pcore"><div style="width:28px;height:28px;border-radius:50%;background:${PALETTE.white}"></div></div>
+      </div>
+    </div>`;
+
+  } else if (lp.includes('wave') || lp.includes('flow') || lp.includes('gelombang')) {
+    title = 'Blue Wave';
+    html = `<style>
+      @keyframes ba-wave{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+      @keyframes ba-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+      .ba-wave-svg{animation:ba-wave 4s linear infinite;width:200%}
+      .ba-wtext{animation:ba-float 3s ease-in-out infinite;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:6px;color:${PALETTE.cyan};text-align:center;padding-top:16px}
+    </style>
+    <div style="background:${PALETTE.black};padding:20px;overflow:hidden">
+      <div style="width:100%;overflow:hidden;height:180px;position:relative">
+        <svg class="ba-wave-svg" viewBox="0 0 800 180" xmlns="http://www.w3.org/2000/svg" style="display:block">
+          <path d="M0,90 C50,54 100,126 150,90 C200,54 250,126 300,90 C350,54 400,126 450,90 C500,54 550,126 600,90 C650,54 700,126 750,90 C800,54 850,126 900,90 L900,180 L0,180 Z" fill="${PALETTE.navy}" opacity="0.8"/>
+          <path d="M0,110 C60,74 120,146 180,110 C240,74 300,146 360,110 C420,74 480,146 540,110 C600,74 660,146 720,110 C780,74 840,146 900,110 L900,180 L0,180 Z" fill="${PALETTE.midNavy}" opacity="0.7"/>
+          <path d="M0,130 C70,94 140,166 210,130 C280,94 350,166 420,130 C490,94 560,166 630,130 C700,94 770,166 840,130 L900,180 L0,180 Z" fill="${PALETTE.cyan}" opacity="0.28"/>
+        </svg>
+      </div>
+      <div class="ba-wtext">🔵 BLUE WAVE ⚪</div>
+    </div>`;
+
+  } else if (lp.includes('orbit') || lp.includes('planet') || lp.includes('solar')) {
+    title = 'Blue Solar System';
+    html = `<style>
+      @keyframes ba-o1{from{transform:rotate(0deg) translateX(80px) rotate(0deg)}to{transform:rotate(360deg) translateX(80px) rotate(-360deg)}}
+      @keyframes ba-o2{from{transform:rotate(120deg) translateX(130px) rotate(-120deg)}to{transform:rotate(480deg) translateX(130px) rotate(-480deg)}}
+      @keyframes ba-o3{from{transform:rotate(240deg) translateX(175px) rotate(-240deg)}to{transform:rotate(600deg) translateX(175px) rotate(-600deg)}}
+      @keyframes ba-sglow{0%,100%{box-shadow:0 0 18px ${PALETTE.cyan},0 0 36px ${PALETTE.cyan}44}50%{box-shadow:0 0 34px ${PALETTE.cyan},0 0 68px ${PALETTE.cyan}44}}
+      .ba-sun{width:48px;height:48px;border-radius:50%;background:${PALETTE.cyan};animation:ba-sglow 3s ease-in-out infinite;position:absolute}
+      .ba-op{position:absolute;border-radius:50%;border:1px solid ${PALETTE.navy}}
+      .ba-p{width:17px;height:17px;border-radius:50%;position:absolute;top:50%;left:50%;margin:-8.5px}
+      .p1{background:${PALETTE.white};animation:ba-o1 3s linear infinite}
+      .p2{background:${PALETTE.midNavy};border:2px solid ${PALETTE.cyan};animation:ba-o2 5s linear infinite}
+      .p3{background:${PALETTE.navy};border:2px solid ${PALETTE.white};width:23px;height:23px;margin:-11.5px;animation:ba-o3 8s linear infinite}
+    </style>
+    <div style="display:flex;justify-content:center;align-items:center;padding:30px;background:${PALETTE.black}">
+      <div style="position:relative;width:370px;height:370px;display:flex;align-items:center;justify-content:center">
+        <div class="ba-op" style="width:160px;height:160px"></div>
+        <div class="ba-op" style="width:260px;height:260px"></div>
+        <div class="ba-op" style="width:350px;height:350px"></div>
+        <div class="ba-sun"></div>
+        <div class="ba-p p1"></div>
+        <div class="ba-p p2"></div>
+        <div class="ba-p p3"></div>
+      </div>
+    </div>`;
+
+  } else if (lp.includes('matrix') || lp.includes('code') || lp.includes('data') || lp.includes('rain')) {
+    title = 'Blue Matrix Rain';
+    html = `<style>
+      @keyframes ba-fall{0%{transform:translateY(-220px);opacity:1}85%{opacity:0.8}100%{transform:translateY(440px);opacity:0}}
+    </style>
+    <div style="background:${PALETTE.black};padding:20px;overflow:hidden;height:320px;display:flex;justify-content:center">
+      <svg viewBox="0 0 380 300" style="overflow:visible;width:380px;height:300px">
+        ${Array.from({length:11},(_,i)=>{
+          const x=12+i*33, dur=(1.4+i*0.22).toFixed(2), delay=(i*0.28).toFixed(2);
+          const chars=['0','1','A','B','⟨','⟩','◈','△','X','Z','イ','ウ','エ'];
+          const col = i%3===0?PALETTE.white:PALETTE.cyan;
+          const txt = Array.from({length:9},()=>chars[Math.floor(Math.random()*chars.length)]).join('&#xa;');
+          return `<text x="${x}" y="0" fill="${col}" font-family="monospace" font-size="13" opacity="0.88" style="animation:ba-fall ${dur}s linear ${delay}s infinite;white-space:pre">${txt}</text>`;
+        }).join('')}
+      </svg>
+    </div>`;
+
+  } else if (lp.includes('spiral') || lp.includes('vortex') || lp.includes('swirl')) {
+    title = 'Blue Vortex';
+    html = `<style>
+      @keyframes ba-cw{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+      @keyframes ba-ccw{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+      @keyframes ba-fp{0%,100%{opacity:0.45}50%{opacity:1}}
+      .ba-ring{position:absolute;border-radius:50%;border-style:solid}
+    </style>
+    <div style="display:flex;justify-content:center;align-items:center;background:${PALETTE.black};padding:30px">
+      <div style="position:relative;width:300px;height:300px;display:flex;align-items:center;justify-content:center">
+        <div class="ba-ring" style="width:300px;height:300px;border-width:2px;border-color:${PALETTE.navy};animation:ba-cw 12s linear infinite"></div>
+        <div class="ba-ring" style="width:248px;height:248px;border-width:1.5px;border-color:${PALETTE.midNavy};animation:ba-ccw 9s linear infinite"></div>
+        <div class="ba-ring" style="width:196px;height:196px;border-width:2px;border-color:${PALETTE.cyan};opacity:0.72;animation:ba-cw 6s linear infinite"></div>
+        <div class="ba-ring" style="width:144px;height:144px;border-width:1px;border-color:${PALETTE.white};opacity:0.38;animation:ba-ccw 3.5s linear infinite"></div>
+        <div class="ba-ring" style="width:92px;height:92px;border-width:2px;border-color:${PALETTE.cyan};animation:ba-cw 1.8s linear infinite"></div>
+        <div style="width:28px;height:28px;border-radius:50%;background:${PALETTE.white};animation:ba-fp 2s ease-in-out infinite"></div>
+      </div>
+    </div>`;
+
+  } else {
+    title = 'Blue Particle Field';
+    const pts = Array.from({length:16},(_,i)=>{
+      const a=i*22.5*Math.PI/180, r=70+(i%4)*32;
+      const x=(150+r*Math.cos(a)).toFixed(1), y=(150+r*Math.sin(a)).toFixed(1);
+      const sz=5+(i%4), col=i%3===0?PALETTE.cyan:i%3===1?PALETTE.white:PALETTE.navy;
+      const dur=(1.2+i*0.18).toFixed(2), del=(i*0.14).toFixed(2);
+      return `<div style="position:absolute;width:${sz}px;height:${sz}px;border-radius:50%;background:${col};top:${y}px;left:${x}px;transform:translate(-50%,-50%);animation:ba-blink ${dur}s ease-in-out ${del}s infinite"></div>`;
+    }).join('');
+    html = `<style>
+      @keyframes ba-blink{0%,100%{opacity:0.25;transform:translate(-50%,-50%) scale(0.7)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.3)}}
+      @keyframes ba-ctr{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+    </style>
+    <div style="display:flex;justify-content:center;align-items:center;background:${PALETTE.black};padding:30px;min-height:300px">
+      <div style="position:relative;width:300px;height:300px">
+        ${pts}
+        <div style="position:absolute;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,${PALETTE.white},${PALETTE.cyan});top:50%;left:50%;transform:translate(-50%,-50%);animation:ba-ctr 2s ease-in-out infinite;box-shadow:0 0 22px ${PALETTE.cyan}88"></div>
+      </div>
+    </div>`;
+  }
+
+  return { html, title, type: 'animation' };
+}
+
+/* ---- HYBRID ---- */
+function generateHybrid(prompt) {
+  const { html: artHtml, title: artTitle } = generateStatic(prompt);
+  const lp = prompt.toLowerCase();
+
+  let anim = '';
+  if (lp.includes('glow') || lp.includes('shine') || lp.includes('cahaya')) {
+    anim = `@keyframes ba-h{0%,100%{filter:drop-shadow(0 0 8px ${PALETTE.cyan}88)}50%{filter:drop-shadow(0 0 28px ${PALETTE.cyan}cc)}} .ba-svg{animation:ba-h 3s ease-in-out infinite}`;
+  } else if (lp.includes('rotate') || lp.includes('spin') || lp.includes('putar')) {
+    anim = `@keyframes ba-h{from{transform:rotate(0deg)}to{transform:rotate(360deg)}} .ba-svg{animation:ba-h 9s linear infinite;transform-origin:center;display:block;margin:auto}`;
+  } else if (lp.includes('float') || lp.includes('levitate') || lp.includes('melayang')) {
+    anim = `@keyframes ba-h{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}} .ba-svg{animation:ba-h 3.2s ease-in-out infinite;display:block;margin:auto}`;
+  } else {
+    anim = `@keyframes ba-h{0%,100%{transform:scale(1);filter:drop-shadow(0 0 6px ${PALETTE.cyan}44)}50%{transform:scale(1.04);filter:drop-shadow(0 0 22px ${PALETTE.cyan}99)}} .ba-svg{animation:ba-h 4s ease-in-out infinite;display:block;margin:auto}`;
+  }
+
+  const html = `<style>${anim}</style>` + artHtml.replace('<svg ', '<svg class="ba-svg" ');
+  return { html, title: `${artTitle} ✦ Live`, type: 'hybrid' };
+}
+
+/* ---- Q&A ---- */
+function generateQA(prompt) {
+  const lp = prompt.toLowerCase();
+  let answer = '', title = 'Blueartai Menjawab';
+
+  if (lp.includes('siapa') || lp.includes('who') || lp.includes('apa itu') || lp.includes('what is')) {
+    if (lp.includes('blueartai')) {
+      title = 'Tentang Blueartai';
+      answer = [
+        ['heading', '🔵 Aku Blueartai — AI Art Specialist'],
+        ['p', 'Aku adalah agen seni visual berbasis AI yang mengkhususkan diri secara eksklusif dalam palet biru-hitam-putih. Tidak ada merah, tidak ada kuning — hanya Navy, Cyan, Black, White.'],
+        ['list', ['🎨 Static Art — Logo, ilustrasi SVG, konsep desain', '✨ Animation — CSS/SVG keyframes interaktif', '🔄 Hybrid — Seni statis yang hidup bergerak', '💬 Q&A — Menjawab dengan gaya estetik minimalis']],
+        ['italic', '"Kesederhanaan adalah kemewahan tertinggi." — Blueartai ⚪'],
+      ];
+    } else {
+      answer = [
+        ['heading', `🔵 Pertanyaan: ${prompt}`],
+        ['p', 'Dalam dunia desain Blueartai, setiap pertanyaan dijawab melalui lensa visual biru-hitam-putih yang elegan.'],
+        ['p', 'Navy Blue melambangkan kedalaman & kepercayaan. Cyan mewakili inovasi & energi. Hitam-putih menciptakan kontras absolut.'],
+        ['italic', '⚪ Gunakan mode Static/Animation untuk membuat karya dari pertanyaanmu!'],
+      ];
+    }
+  } else if (lp.includes('warna') || lp.includes('color') || lp.includes('palet') || lp.includes('palette')) {
+    title = 'Palet Warna Blueartai';
+    answer = [
+      ['heading', '🔵 Palet Eksklusif Blueartai'],
+      ['color', '#0F4C81', 'Navy Blue', 'Warna utama — mendalam, kuat, elegan'],
+      ['color', '#00BFFF', 'Cyan', 'Aksen energetik — modern, inovatif, hidup'],
+      ['color', '#000000', 'Pure Black', 'Background — kontras absolut, misterius'],
+      ['color', '#FFFFFF', 'Pure White', 'Highlight — bersih, tegas, tak terbatas'],
+      ['italic', '⚪ Empat warna. Infinite kemungkinan.'],
+    ];
+  } else if (lp.includes('tips') || lp.includes('cara') || lp.includes('how') || lp.includes('desain') || lp.includes('design')) {
+    title = 'Tips Desain Blueartai';
+    answer = [
+      ['heading', '🔵 5 Prinsip Desain Blueartai'],
+      ['list', ['Kontras adalah raja — Navy di atas hitam, Cyan di atas navy', 'Less is more — setiap elemen punya tujuan', 'Geometri berbicara — lingkaran, segitiga, persegi punya kekuatan', 'Whitespace itu mewah — ruang kosong adalah kemewahan', 'Animasi harus organik — ease-in-out, bukan jerky']],
+      ['italic', '"Tiga warna, infinite kemungkinan." ⚪'],
+    ];
+  } else if (lp.includes('inspirasi') || lp.includes('inspire') || lp.includes('idea') || lp.includes('filosofi')) {
+    title = 'Inspirasi & Filosofi';
+    answer = [
+      ['heading', '🔵 Filosofi Blueartai'],
+      ['p', 'Seni biru-hitam-putih terinspirasi dari langit malam, kedalaman lautan, arsitektur modernisme, dan tinta cina tradisional.'],
+      ['list', ['Langit malam — kedalaman tanpa batas', 'Lautan dalam — kekuatan yang tenang', 'Arsitektur modern — clean lines, purpose-driven', 'Tinta cina — kontras hitam-putih yang timeless']],
+      ['italic', '"In blue, we find depth. In black, strength. In white, clarity." ⚪'],
+    ];
+  } else {
+    answer = [
+      ['heading', `🔵 Refleksi: "${prompt}"`],
+      ['p', 'Dalam bahasa visual Blueartai, pertanyaanmu adalah sebuah komposisi — setiap kata adalah pigmen, setiap kalimat adalah form.'],
+      ['p', 'Biru melambangkan ketenangan dan kebijaksanaan. Hitam memberikan konteks dan kekuatan. Putih membuka ruang kemungkinan.'],
+      ['italic', '⚪ Apakah kamu ingin mengubah ide ini menjadi karya visual? Coba mode Static atau Hybrid!'],
+    ];
+  }
+
+  // Render answer
+  let inner = '';
+  for (const item of answer) {
+    if (item[0] === 'heading') {
+      inner += `<div style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:${PALETTE.white};margin-bottom:16px">${item[1]}</div>`;
+    } else if (item[0] === 'p') {
+      inner += `<p style="color:rgba(255,255,255,0.7);line-height:1.75;margin-bottom:12px;font-size:14px">${item[1]}</p>`;
+    } else if (item[0] === 'list') {
+      inner += `<ul style="list-style:none;margin-bottom:12px">${item[1].map(li=>`<li style="padding:6px 0;color:rgba(255,255,255,0.7);font-size:14px;border-bottom:1px solid rgba(0,191,255,0.08);display:flex;gap:10px"><span style="color:${PALETTE.cyan}">◆</span>${li}</li>`).join('')}</ul>`;
+    } else if (item[0] === 'italic') {
+      inner += `<div style="margin-top:16px;padding:12px 16px;border-left:3px solid ${PALETTE.cyan};background:rgba(0,191,255,0.06);color:${PALETTE.cyan};font-style:italic;font-size:13px;border-radius:0 8px 8px 0">${item[1]}</div>`;
+    } else if (item[0] === 'color') {
+      inner += `<div style="display:flex;align-items:center;gap:14px;margin-bottom:10px;padding:10px 12px;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid rgba(255,255,255,0.06)">
+        <div style="width:36px;height:36px;border-radius:8px;background:${item[1]};border:1px solid rgba(255,255,255,0.15);flex-shrink:0"></div>
+        <div><div style="font-weight:700;font-size:14px;color:${PALETTE.white}">${item[2]}</div><div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:2px">${item[1]} — ${item[3]}</div></div>
+      </div>`;
+    }
+  }
+
+  const html = `<div style="padding:24px;font-family:'Inter',sans-serif;width:100%;max-width:520px">
+    <div style="font-size:11px;letter-spacing:0.2em;color:${PALETTE.cyan};font-family:'JetBrains Mono',monospace;margin-bottom:20px;opacity:0.7">BLUEARTAI · RESPONSE</div>
+    ${inner}
+  </div>`;
+
+  return { html, title, type: 'text' };
+}
+
+/* =========================================================
+   UI UPDATES
+========================================================= */
+function showLoading() {
+  document.getElementById('canvas-body').innerHTML = `
+    <div class="loading-state">
+      <div class="loader-rings">
+        <div class="loader-ring"></div>
+        <div class="loader-ring"></div>
+        <div class="loader-ring"></div>
+      </div>
+      <p>Blueartai is creating... 🔵</p>
+    </div>`;
+  document.getElementById('output-canvas').querySelector('.output-title-bar')?.remove();
+}
+
+function showEmpty() {
+  document.getElementById('canvas-body').innerHTML = `
+    <div class="empty-state">
+      <span class="empty-icon">◈</span>
+      <h3>The Canvas Awaits</h3>
+      <p>Masukkan prompt & klik Generate</p>
+    </div>`;
+}
+
+function showOutput(result, prompt, mode) {
+  const canvasBody = document.getElementById('canvas-body');
+  canvasBody.innerHTML = `<div id="output-content" style="width:100%">${result.html}</div>`;
+
+  // Title bar
+  const existing = document.getElementById('output-canvas').querySelector('.output-title-bar');
+  if (existing) existing.remove();
+
+  const modeLabels = { static: 'Static Art', animation: 'Animation', hybrid: 'Hybrid', qa: 'Q&A' };
+  const titleBar = document.createElement('div');
+  titleBar.className = 'output-title-bar';
+  titleBar.innerHTML = `
+    <div class="output-title"><strong>${result.title}</strong> &nbsp;·&nbsp; ${modeLabels[mode] || mode}</div>
+    <button class="btn-copy" onclick="copyCode('${encodeURIComponent(result.html)}')">⎘ Salin HTML</button>`;
+  document.getElementById('output-canvas').appendChild(titleBar);
+}
+
+function addToHistory(result, prompt, mode) {
+  history.unshift({ ...result, prompt, mode, id: Date.now() });
+  renderHistory();
+}
+
+function renderHistory() {
+  const grid = document.getElementById('history-grid');
+  document.getElementById('history-count').textContent = history.length;
+
+  if (history.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-dim);padding:40px 0;font-size:14px">Belum ada karya. Buat yang pertama! 🔵</div>`;
+    return;
+  }
+
+  grid.innerHTML = history.map(item => {
+    const modeClasses = { static: 'mode-static', animation: 'mode-animation', hybrid: 'mode-hybrid', qa: 'mode-qa' };
+    const modeLabels = { static: 'Static', animation: 'Anim', hybrid: 'Hybrid', qa: 'Q&A' };
+    const previewContent = item.type === 'text'
+      ? `<div style="padding:8px;font-family:monospace;font-size:9px;color:${PALETTE.cyan};text-align:left;line-height:1.4;overflow:hidden;max-height:124px;width:100%">${item.html.replace(/<[^>]+>/g,'').slice(0,200)}</div>`
+      : (item.html.includes('<svg') ? item.html.match(/<svg[\s\S]*?<\/svg>/)?.[0] || '' : `<div style="font-size:10px;color:var(--text-dim)">Animation</div>`);
+    const promptShort = item.prompt.length > 28 ? item.prompt.slice(0,28)+'…' : item.prompt;
+    return `<div class="history-card" onclick="restoreItem(${item.id})">
+      <div class="history-preview">${previewContent}</div>
+      <div class="history-info">
+        <div class="h-title">${item.title}</div>
+        <div class="h-meta">
+          <span style="font-size:10px;color:var(--text-dim)">${promptShort}</span>
+          <span class="h-mode-badge ${modeClasses[item.mode]}">${modeLabels[item.mode]}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function restoreItem(id) {
+  const item = history.find(h => h.id === id);
+  if (item) {
+    showOutput(item, item.prompt, item.mode);
+    document.getElementById('prompt-input').value = item.prompt;
+    const tab = document.querySelector(`[data-mode="${item.mode}"]`);
+    if (tab) setMode(tab, item.mode);
+  }
+}
+
+function copyCode(encoded) {
+  const html = decodeURIComponent(encoded);
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(html).then(() => showToast());
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = html;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast();
+  }
+}
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+/* =========================================================
+   SPIN INLINE STYLE
+========================================================= */
+const s = document.createElement('style');
+s.textContent = `.spin-inline{display:inline-block;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}`;
+document.head.appendChild(s);
+</script>
+</body>
+</html>
